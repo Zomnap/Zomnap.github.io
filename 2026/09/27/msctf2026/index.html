@@ -19,16 +19,16 @@
   <meta name="author" content="Zomnap">
   <meta name="keywords" content="">
   
-    <meta name="description" content="前言本次为赛后复现（因为比赛那阵子没时间打），在https:&#x2F;&#x2F;www.ctfplus.cn&#x2F; 平台上完成，很不错的题目，打起来很爽，推荐指数4.8&#x2F;5 另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（（（ pphhp进入题目，很直接的rce白盒绕过题 12345678910111213&lt;?php&#x2F;&#x2F; 题目：Token验证if (isset($">
+    <meta name="description" content="前言本次为赛后复现（因为比赛那阵子没时间打），在https:&#x2F;&#x2F;www.ctfplus.cn&#x2F; 平台上完成，很不错的题目，打起来很爽，推荐指数4.8&#x2F;5 另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（ 起草稿时间为2026-09-27 19:27:20，正式写完的时间为2026-12-13 18:21:22 pphhp进入题目，很直接的rce白盒绕">
 <meta property="og:type" content="article">
 <meta property="og:title" content="msctf2026-web全解wp">
 <meta property="og:url" content="https://zomnap.top/2026/09/27/msctf2026/">
 <meta property="og:site_name" content="Zomnap的博客">
-<meta property="og:description" content="前言本次为赛后复现（因为比赛那阵子没时间打），在https:&#x2F;&#x2F;www.ctfplus.cn&#x2F; 平台上完成，很不错的题目，打起来很爽，推荐指数4.8&#x2F;5 另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（（（ pphhp进入题目，很直接的rce白盒绕过题 12345678910111213&lt;?php&#x2F;&#x2F; 题目：Token验证if (isset($">
+<meta property="og:description" content="前言本次为赛后复现（因为比赛那阵子没时间打），在https:&#x2F;&#x2F;www.ctfplus.cn&#x2F; 平台上完成，很不错的题目，打起来很爽，推荐指数4.8&#x2F;5 另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（ 起草稿时间为2026-09-27 19:27:20，正式写完的时间为2026-12-13 18:21:22 pphhp进入题目，很直接的rce白盒绕">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://zomnap.top/img/21.jpg">
 <meta property="article:published_time" content="2026-09-27T11:27:20.000Z">
-<meta property="article:modified_time" content="2026-12-13T10:19:19.513Z">
+<meta property="article:modified_time" content="2026-12-13T10:21:19.747Z">
 <meta property="article:author" content="Zomnap">
 <meta property="article:tag" content="wp">
 <meta name="twitter:card" content="summary_large_image">
@@ -302,7 +302,7 @@
         
         
         
-          12 分钟
+          13 分钟
         
       </span>
     
@@ -366,7 +366,8 @@
               <div class="markdown-body">
                 
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本次为赛后复现（因为比赛那阵子没时间打），在<a target="_blank" rel="noopener" href="https://www.ctfplus.cn/">https://www.ctfplus.cn/</a> 平台上完成，很不错的题目，打起来很爽，推荐指数4.8&#x2F;5</p>
-<p>另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（（（</p>
+<p>另外，最近是真没啥干劲呀，春困秋乏真的是，啥事都不想干，那么多比赛愣是看都不想看一眼（</p>
+<p>起草稿时间为2026-09-27 19:27:20，正式写完的时间为2026-12-13 18:21:22</p>
 <h2 id="pphhp"><a href="#pphhp" class="headerlink" title="pphhp"></a>pphhp</h2><p>进入题目，很直接的rce白盒绕过题</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs php"><span class="hljs-meta">&lt;?php</span><br><span class="hljs-comment">// 题目：Token验证</span><br><span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;token&#x27;</span>])) &#123;<br>    <span class="hljs-variable">$token</span> = <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;token&#x27;</span>];<br>    <span class="hljs-keyword">if</span> (<span class="hljs-title function_ invoke__">base64_decode</span>(<span class="hljs-variable">$token</span>) === <span class="hljs-string">&#x27;guest&#x27;</span>) &#123;<br>        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;flag&#123;aobcu_obc_789&#125;&quot;</span>;<br>    &#125; <span class="hljs-keyword">else</span> &#123;<br>        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;验证失败&quot;</span>;<br>    &#125;<br>&#125; <span class="hljs-keyword">else</span> &#123;<br>    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;请传入token参数&quot;</span>;<br>&#125;<br><span class="hljs-meta">?&gt;</span><br></code></pre></td></tr></table></figure>
 
@@ -833,8 +834,8 @@
 
   <script src="/js/navbar-hide.js"></script>
   <script>window.BLOG_COUNTER = {"api":"https://abacus.jasoncameron.dev","namespace":"zomnap-blog","site_pv_offset":2259,"site_uv_offset":1146,"page_pv_offset":0,"page_offsets":{"/2026/03/10/vn-ctf2026/":1,"/2026/03/14/auth-china/":2,"/2026/03/19/放开我的变量/":5,"/2026/04/05/xss/":8,"/2026/04/07/xxe/":6,"/2026/04/08/upload/":5,"/2026/04/10/js/":3,"/2026/04/11/include/":1,"/2026/04/14/rce/":9,"/2026/04/28/linux/":1,"/2026/05/30/misc-web/":2,"/2026/05/31/yuwangbei/":2,"/2026/06/01/0xgame2025/":4,"/2026/06/07/浙江警察学院第九届信息网络安全竞赛/":10,"/2026/06/10/xtctf2026/":16,"/2026/07/06/summary/":55,"/2026/07/13/uploads/":16,"/2026/08/23/summer2026/":29,"/2026/09/15/taco-1/":16,"/2026/09/27/msctf2026/":1,"/2026/11/16/myctf2026/":1}};</script>
-  <script src="/js/visitor-counter.js?v=mxlozd89"></script>
-  <script src="/js/footer.js?v=mxlozd89"></script>
+  <script src="/js/visitor-counter.js?v=mxlp1plq"></script>
+  <script src="/js/footer.js?v=mxlp1plq"></script>
   <script src="/js/corner-cat.js"></script>
   <!-- hexo injector body_end end --></body>
 </html>
